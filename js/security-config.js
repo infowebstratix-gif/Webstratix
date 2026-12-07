@@ -3,13 +3,11 @@
    ============================================ */
 
 const WS_CONFIG = {
-  // ⚠️ Admin Email (Inquiry ei email e jabe)
-  ADMIN_EMAIL: 'info.webstratix@gmail.com', // <-- Tomar email ta ekhane de
+  // ⚠️ Admin Email
+  ADMIN_EMAIL: 'info.webstratix@gmail.com',
 
-  // ⚠️ Admin Password Hash
-  // Default Password: "admin123"
-  // Change korte hole: login.html e giye notun password diye hash generate koro, tarpor ei hash ta ekhane paste koro.
-  ADMIN_PASSWORD_HASH: '1aac6e2e468c3bacfa8fb9455568c2c0167fa7b2dd5c4e998b6b4b37ed2ab1f4',
+  // ⚠️ Admin Password Hash (Password: WebStratix@admin-ankur)
+  ADMIN_PASSWORD_HASH: 'F1D46955066586C4C8226DFFBC455517B108E1B9C5836B93691D4BE8A0E79E53',
 
   // Admin Dashboard er secret folder name
   ADMIN_PATH: 'ws-admin-x9k2',

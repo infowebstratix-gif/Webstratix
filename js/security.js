@@ -1,5 +1,5 @@
 /* ============================================
-   WEBSTRATIX — SECURITY MODULE (No Dependencies)
+   WEBSTRATIX — SECURITY MODULE (Fully Fixed)
    ============================================ */
 
 const WS_SECURITY = (() => {
@@ -20,23 +20,29 @@ const WS_SECURITY = (() => {
     return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(email).trim());
   }
 
-  // 4. SHA-256 Hash (for Admin Password)
+  // 4. SHA-256 Hash (✅ Fixed: Now generates UPPERCASE hash to match config)
   async function sha256(text) {
     const buf = new TextEncoder().encode(text);
     const hash = await crypto.subtle.digest('SHA-256', buf);
-    return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, '0')).join('');
+    // toUpperCase() যোগ করা হয়েছে যাতে কনফিগ ফাইলের হ্যাশের সাথে মিলে
+    return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
   }
 
-  // 5. Session Helper (Auto Logout)
+  // 5. Session Helper (Auto Logout & Secure)
   const session = {
     set(token) {
       sessionStorage.setItem('ws_sess', token);
-      sessionStorage.setItem('ws_sess_exp', Date.now() + 30 * 60 * 1000); // 30 Mins
+      sessionStorage.setItem('ws_sess_exp', Date.now() + 30 * 60 * 1000); // 30 Mins expiry
     },
     get() {
+      const token = sessionStorage.getItem('ws_sess');
       const exp = +sessionStorage.getItem('ws_sess_exp') || 0;
-      if (Date.now() > exp) { this.clear(); return null; }
-      return sessionStorage.getItem('ws_sess');
+      // টোকেন না থাকলে বা এক্সপায়ার হয়ে গেলে ক্লিয়ার করে দেবে
+      if (!token || Date.now() > exp) { 
+        this.clear(); 
+        return null; 
+      }
+      return token;
     },
     clear() {
       sessionStorage.removeItem('ws_sess');
@@ -56,6 +62,7 @@ const WS_SECURITY = (() => {
     return true;
   }
 
+  // ব্রুট-ফোর্স আটকাতে ৫ বার ভুল পাসওয়ার্ড দিলে ১৫ মিনিট লক
   function checkLockout() {
     const lock = JSON.parse(localStorage.getItem('ws_lock') || '{}');
     if (lock.until && Date.now() < lock.until) return Math.ceil((lock.until - Date.now()) / 1000);
@@ -65,7 +72,10 @@ const WS_SECURITY = (() => {
   function recordFailedLogin() {
     const lock = JSON.parse(localStorage.getItem('ws_lock') || '{}');
     lock.attempts = (lock.attempts || 0) + 1;
-    if (lock.attempts >= 5) { lock.until = Date.now() + 15 * 60 * 1000; lock.attempts = 0; }
+    if (lock.attempts >= 5) { 
+      lock.until = Date.now() + 15 * 60 * 1000; 
+      lock.attempts = 0; 
+    }
     localStorage.setItem('ws_lock', JSON.stringify(lock));
   }
 

@@ -1,6 +1,13 @@
 /* ============================================
-   WEBSTRATIX — CONTACT PAGE JS (Fully Fixed)
+   WEBSTRATIX — CONTACT PAGE JS (Supabase Integration)
    ============================================ */
+
+// ⚠️ এখানে আপনার Supabase URL এবং Publishable Key বসান
+const SUPABASE_URL = 'https://jktrjiokprsyqocgxwia.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_iZidGwZoc11m_f9DLWJonQ_CN38mX78';
+
+// Supabase ক্লায়েন্ট তৈরি
+const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 document.addEventListener('DOMContentLoaded', () => {
   const form = document.getElementById('inquiryForm');
@@ -8,7 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const charCount = document.getElementById('charCount');
   const messageField = document.getElementById('inq-message');
 
-  // ---------- 1. Char counter ----------
+  // ১. Character Counter
   if (messageField && charCount) {
     messageField.addEventListener('input', () => {
       const len = messageField.value.length;
@@ -17,29 +24,12 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-    // ---------- 2. Validation Helpers ----------
-  const validators = {
-    name: (v) => v.trim().length >= 2 ? '' : 'Please enter your full name (min 2 chars).',
-    email: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : 'Please enter a valid email address.',
-    
-    phone: (v) => {
-      if (!v.trim()) return ''; 
-      return /^01[3-9]\d{8}$/.test(v.trim()) ? '' : 'Please enter a valid 11-digit BD phone number (e.g., 017XXXXXXXX).';
-    },
-    
-    service: (v) => v ? '' : 'Please select a service.',
-    message: (v) => v.trim().length >= 10 ? '' : 'Please write at least 10 characters about your project.'
-  };
-
-  // ✅ শুধুমাত্র নাম্বার টাইপ করার অনুমতি দেওয়া (String ব্লক করার জন্য)
+  // ২. Phone Number Filter (শুধু নাম্বার টাইপ)
   const phoneInput = document.getElementById('inq-phone');
   if (phoneInput) {
-    // টাইপ করার সময় অক্ষর ব্লক করবে
     phoneInput.addEventListener('input', function () {
       this.value = this.value.replace(/[^0-9]/g, ''); 
     });
-    
-    // কপি-পেস্ট করলেও শুধু নাম্বার নিবে
     phoneInput.addEventListener('paste', function (e) {
       let pasteData = (e.clipboardData || window.clipboardData).getData('text');
       pasteData = pasteData.replace(/[^0-9]/g, ''); 
@@ -47,6 +37,18 @@ document.addEventListener('DOMContentLoaded', () => {
       e.preventDefault();
     });
   }
+
+  // ৩. Validators
+  const validators = {
+    name: (v) => v.trim().length >= 2 ? '' : 'Please enter your full name (min 2 chars).',
+    email: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : 'Please enter a valid email address.',
+    phone: (v) => {
+      if (!v.trim()) return ''; 
+      return /^01[3-9]\d{8}$/.test(v.trim()) ? '' : 'Please enter a valid 11-digit BD phone number.';
+    },
+    service: (v) => v ? '' : 'Please select a service.',
+    message: (v) => v.trim().length >= 10 ? '' : 'Please write at least 10 characters.'
+  };
 
   function setFieldState(field, errorMsg) {
     const errEl = document.querySelector(`.error-msg[data-for="${field.id}"]`);
@@ -69,7 +71,7 @@ document.addEventListener('DOMContentLoaded', () => {
     return setFieldState(field, validators[name](field.value));
   }
 
-  // Real-time validation
+  // রিয়েল-টাইম ভ্যালিডেশন
   if (form) {
     ['name', 'email', 'phone', 'service', 'message'].forEach(name => {
       const field = form.elements[name];
@@ -84,68 +86,43 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // ---------- 3. Submit Handler ----------
+  // ৪. Submit Handler (Supabase)
   if (form) {
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
 
-      // A. Honeypot Check
+      // Honeypot Check
       const honeypot = form.elements['website'];
-      if (honeypot && honeypot.value.trim() !== '') {
-        window.showToast?.('Something went wrong.', 'error');
-        return;
-      }
+      if (honeypot && honeypot.value.trim() !== '') return window.showToast?.('Spam detected.', 'error');
 
-      // B. Rate Limit Check
-      if (typeof WS_SECURITY !== 'undefined' && !WS_SECURITY.rateLimit('inquiry', 5, 60000)) {
-        window.showToast?.('Too many submissions. Please wait 1 minute.', 'error');
-        return;
-      }
-
-      // C. Validate all required
+      // Validate Form
       const requiredFields = ['name', 'email', 'service', 'message'];
       let allValid = true;
-      
       requiredFields.forEach(name => {
-        const field = form.elements[name];
-        if (field && !validateField(field)) allValid = false;
+        if (!validateField(form.elements[name])) allValid = false;
       });
-      
       const phoneField = form.elements['phone'];
       if (phoneField && phoneField.value.trim() && !validateField(phoneField)) allValid = false;
 
       if (!allValid) {
         window.showToast?.('Please fix the highlighted fields.', 'error');
-        form.querySelector('.form-control.invalid')?.focus();
-        return;
+        return form.querySelector('.form-control.invalid')?.focus();
       }
 
-      // D. Gather & Sanitize Data
-      const rawName = form.elements['name'].value.trim();
-      const rawEmail = form.elements['email'].value.trim();
-      const rawPhone = form.elements['phone'].value.trim();
-      const rawCompany = form.elements['company'].value.trim();
-      const rawService = form.elements['service'].value;
-      const rawBudget = form.elements['budget'].value;
-      const rawMessage = form.elements['message'].value.trim();
-
-      const sanitize = (str, len) => (typeof WS_SECURITY !== 'undefined') ? WS_SECURITY.sanitize(str, len) : str.slice(0, len);
-      
+      // Get Data
       const data = {
-        id: 'INQ-' + Date.now().toString(36).toUpperCase(),
-        name: sanitize(rawName, 80),
-        email: sanitize(rawEmail, 120),
-        phone: sanitize(rawPhone, 20),
-        company: sanitize(rawCompany, 120),
-        service: sanitize(rawService, 40),
-        budget: sanitize(rawBudget, 40),
-        message: sanitize(rawMessage, 1000),
+        name: form.elements['name'].value.trim(),
+        email: form.elements['email'].value.trim(),
+        phone: form.elements['phone'].value.trim(),
+        company: form.elements['company'].value.trim(),
+        service: form.elements['service'].value,
+        budget: form.elements['budget'].value,
+        message: form.elements['message'].value.trim(),
         nda: form.elements['nda'].checked,
-        date: new Date().toISOString(),
         status: 'new'
       };
 
-      // Loading state ON
+      // Loader ON
       const btnText = submitBtn.querySelector('.btn-text');
       const btnLoader = submitBtn.querySelector('.btn-loader');
       submitBtn.classList.add('loading');
@@ -153,35 +130,34 @@ document.addEventListener('DOMContentLoaded', () => {
       if (btnText) btnText.style.display = 'none';
       if (btnLoader) btnLoader.style.display = 'inline-flex';
 
-      // E. Save to LocalStorage (Fixed)
-      const lsKey = (typeof WS_CONFIG !== 'undefined') ? WS_CONFIG.LS_INQUIRIES : 'ws_inq_v1';
+      // ✅ Send to Supabase
       try {
-        const existing = JSON.parse(localStorage.getItem(lsKey) || '[]');
-        existing.unshift(data);
-        localStorage.setItem(lsKey, JSON.stringify(existing.slice(0, 500)));
-      } catch (err) {
-        console.warn('Storage full or blocked');
-      }
+        const { data: insertedData, error } = await supabaseClient
+          .from('inquiries')
+          .insert([data]);
 
-      // F. Show Success (No API fetch to prevent errors)
-      setTimeout(() => {
+        if (error) throw error;
+
+        // সফল হলে
         window.showToast?.('✅ Inquiry sent successfully! We will contact you within 24 hours.', 'success', 5000);
-        
-        // Reset form & UI
         form.reset();
         document.querySelectorAll('.form-control.valid, .form-control.invalid').forEach(el => el.classList.remove('valid', 'invalid'));
         if (charCount) charCount.textContent = '0';
         
-        // Button back to normal
+      } catch (err) {
+        console.error('Error:', err);
+        window.showToast?.('❌ Failed to send inquiry. Please try again.', 'error');
+      } finally {
+        // Loader OFF
         submitBtn.classList.remove('loading');
         submitBtn.disabled = false;
         if (btnText) btnText.style.display = 'inline-block';
         if (btnLoader) btnLoader.style.display = 'none';
-      }, 800); // 0.8s delay just to show the loader
+      }
     });
   }
 
-  // ---------- 4. Mini FAQ Accordion ----------
+  // ৫. FAQ Accordion
   const faqItems = document.querySelectorAll('.faq-item');
   faqItems.forEach(item => {
     const q = item.querySelector('.faq-question');
@@ -214,7 +190,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // ---------- 5. Auto-scroll to form ----------
+  // Auto-scroll
   if (window.location.hash === '#inquiry-form') {
     setTimeout(() => {
       document.getElementById('inquiry-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' });

@@ -249,3 +249,98 @@ textarea.form-control{resize:vertical;min-height:140px}
     font-size: 1rem;
   }
 }
+
+/* ============================================
+   FUNNY & PREMIUM PRELOADER (Cat & Coffee)
+   ============================================ */
+#preloader {
+  position: fixed;
+  inset: 0;
+  background: var(--dark);
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+#preloader.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* অ্যানিমেশন কন্টেইনার */
+.loader-animation {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+/* বিড়ালের আইকন */
+.loader-cat {
+  font-size: 4rem;
+  color: var(--secondary);
+  animation: cat-bounce 1s infinite alternate;
+  position: relative;
+  z-index: 2;
+}
+
+/* কফি কাপের আইকন */
+.loader-coffee {
+  font-size: 1.5rem;
+  color: var(--accent);
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  animation: coffee-shake 0.5s infinite alternate;
+}
+
+/* বিড়ালের লাফানো অ্যানিমেশন */
+@keyframes cat-bounce {
+  0% { transform: translateY(0) scaleY(1); }
+  100% { transform: translateY(-15px) scaleY(1.05); }
+}
+
+/* কফি কাঁপার অ্যানিমেশন */
+@keyframes coffee-shake {
+  0% { transform: rotate(-10deg); }
+  100% { transform: rotate(10deg); }
+}
+
+/* টেক্সট */
+.loader-text {
+  color: #fff;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 1.2rem;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.loader-text span {
+  animation: blink 1.4s infinite both;
+}
+.loader-text span:nth-child(2) { animation-delay: 0.2s; }
+.loader-text span:nth-child(3) { animation-delay: 0.4s; }
+
+/* মজার মেসেজ */
+.loader-subtext {
+  color: #8E9AC0;
+  font-size: 0.9rem;
+  margin-top: 12px;
+  font-family: monospace;
+  min-height: 20px;
+  font-weight: 500;
+}
+
+@keyframes blink {
+  0%, 80%, 100% { opacity: 0; }
+  40% { opacity: 1; }
+}

@@ -36,118 +36,154 @@
 .modal-features li::before{content:'\f00c';font-family:'Font Awesome 6 Free';font-weight:900;color:var(--success);font-size:.85rem}
 @media(max-width:520px){.service-modal{padding:32px 22px}}
 
-
-/* ================= NEW: AGILE METHODOLOGY SECTION ================= */
+/* ================= NEW: SOFTWARE DEVELOPMENT MODELS ================= */
 .agile-section {
   background: linear-gradient(180deg, #fff, var(--light));
   position: relative;
+  padding: 100px 0;
 }
 
 .agile-header {
-  max-width: 700px;
-  margin: 0 auto 60px;
+  max-width: 750px;
+  margin: 0 auto 70px;
 }
 
-.agile-grid {
+/* জিগজ্যাগ লেআউট (বাম-ডান) */
+.model-block {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 24px;
-  position: relative;
-}
-
-.agile-card {
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  margin-bottom: 60px;
   background: #fff;
-  padding: 36px 30px;
-  border-radius: 24px;
+  padding: 40px;
+  border-radius: 30px;
   border: 1px solid var(--border);
-  box-shadow: 0 10px 30px -10px rgba(0,0,0,0.05);
-  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  position: relative;
-  overflow: hidden;
-  z-index: 1;
-}
-
-.agile-card:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 20px 40px -10px rgba(0,0,0,0.1);
-  border-color: rgba(91,91,240,0.3);
-}
-
-/* আইকন স্টাইল */
-.agile-icon {
-  width: 64px;
-  height: 64px;
-  border-radius: 20px;
-  display: grid;
-  place-items: center;
-  font-size: 1.8rem;
-  margin-bottom: 24px;
+  box-shadow: 0 15px 40px -15px rgba(0,0,0,0.05);
   transition: all 0.4s ease;
 }
 
-.agile-card:hover .agile-icon {
-  transform: scale(1.1) rotate(10deg);
+.model-block:hover {
+  box-shadow: 0 25px 50px -15px rgba(91,91,240,0.15);
+  border-color: rgba(91,91,240,0.2);
+  transform: translateY(-5px);
 }
 
-.agile-card h3 {
-  font-size: 1.3rem;
-  margin-bottom: 12px;
+/* বাম-ডান অল্টারনেট করার জন্য */
+.model-block.reverse {
+  direction: rtl;
+}
+.model-block.reverse > * {
+  direction: ltr; /* টেক্সট যেন উল্টো না হয় */
+}
+
+/* টেক্সট এবং আইকন এরিয়া */
+.model-info {
+  padding: 10px;
+}
+
+.model-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  font-size: 1.6rem;
+  margin-bottom: 20px;
+  transition: all 0.4s ease;
+}
+
+.model-block:hover .model-icon {
+  transform: scale(1.1) rotate(-10deg);
+}
+
+.model-info h3 {
+  font-size: 1.8rem;
+  margin-bottom: 6px;
   color: var(--dark);
 }
 
-.agile-card p {
-  color: var(--text-muted);
-  font-size: 0.95rem;
-  line-height: 1.7;
-  margin: 0;
-}
-
-/* ছবির কন্টেইনার (বড় করে দেখানোর জন্য) */
-.agile-image-wrap {
-  margin-top: 70px;
-  display: flex;             /* ✅ ফ্লেক্সবক্স ব্যবহার করা হলো */
-  flex-direction: column;    /* ✅ ছবি এবং ক্যাপশন নিচে-উপরে থাকবে */
-  align-items: center;       /* ✅ এটি ছবিটিকে একদম মাঝখানে নিয়ে আসবে */
-  justify-content: center;
-  text-align: center;
-  width: 100%;
-}
-
-.agile-img {
-   width: 100%;
-  max-width: 800px; /* ✅ ছবির সর্বোচ্চ সাইজ */
-  height: auto;
-  border-radius: 24px;
-  box-shadow: 0 30px 60px -15px rgba(0,0,0,0.15);
-  border: 1px solid rgba(0,0,0,0.05);
-  transition: transform 0.5s ease;
-  display: block; /* ✅ ছবিকে ব্লক এলিমেন্ট করা হলো */
-  margin: 0 auto;
-}
-
-.agile-img:hover {
-  transform: scale(1.02);
-}
-
-.agile-caption {
-  margin-top: 20px;
-  font-weight: 700;
+.model-tagline {
+  font-size: 1.05rem;
+  font-style: italic;
   color: var(--primary);
-  font-size: 1.1rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: rgba(91,91,240,0.08);
-  padding: 10px 24px;
-  border-radius: 50px;
+  font-weight: 600;
+  margin-bottom: 16px;
 }
 
-/* রেসপন্সিভ */
-@media (max-width: 768px) {
-  .agile-grid {
+.model-best {
+  font-size: 0.95rem;
+  color: var(--dark);
+  background: var(--light);
+  padding: 10px 16px;
+  border-radius: 12px;
+  border-left: 4px solid var(--primary);
+  margin-bottom: 20px;
+  display: inline-block;
+}
+
+.model-info p {
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 1.8;
+  margin-bottom: 16px;
+}
+
+.model-benefit {
+  background: rgba(16, 185, 129, 0.08); /* হালকা সবুজ ব্যাকগ্রাউন্ড */
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px dashed rgba(16, 185, 129, 0.3);
+  color: var(--dark) !important;
+}
+
+.model-benefit i {
+  color: #10B981;
+  margin-right: 6px;
+}
+
+/* ছবির এরিয়া */
+.model-image {
+  width: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 350px;
+}
+
+.model-image img {
+  width: 100%;
+  max-height: 400px;
+  object-fit: contain; /* ✅ ছবি ফেটে যাবে না */
+  border-radius: 12px;
+  transition: transform 0.5s ease;
+}
+
+.model-block:hover .model-image img {
+  transform: scale(1.03);
+}
+
+/* রেসপন্সিভ (মোবাইলের জন্য) */
+@media (max-width: 900px) {
+  .model-block,
+  .model-block.reverse {
     grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 30px 20px;
+    direction: ltr;
   }
-  .agile-img {
-    max-width: 100%;
+  
+  .model-image {
+    min-height: 200px;
+    padding: 10px;
+  }
+  
+  .model-info h3 {
+    font-size: 1.5rem;
   }
 }

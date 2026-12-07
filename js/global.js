@@ -145,6 +145,67 @@
 })();
 
 
+/* ============================================
+   FUNNY PRELOADER LOGIC (Cat & Coffee)
+   ============================================ */
+(function initPreloader() {
+  // লোডারটি HTML-এ তৈরি করা
+  const preloaderHTML = `
+    <div id="preloader">
+      <div class="loader-animation">
+        <i class="fa-solid fa-cat loader-cat"></i>
+        <i class="fa-solid fa-mug-hot loader-coffee"></i>
+      </div>
+      <div class="loader-text">Loading<span>.</span><span>.</span><span>.</span></div>
+      <div class="loader-subtext" id="loader-subtext">Waking up the coding cat...</div>
+    </div>
+  `;
+
+  // বডির শুরুতে লোডারটি ইনজেক্ট করা
+  document.body.insertAdjacentHTML('afterbegin', preloaderHTML);
+
+  const preloader = document.getElementById('preloader');
+  const subtext = document.getElementById('loader-subtext');
+
+  // মজার এবং প্রফেশনাল মেসেজ
+  const funnyTexts = [
+    "Waking up the coding cat...",
+    "Brewing fresh coffee for the team...",
+    "Chasing away the bugs...",
+    "Polishing the user interface...",
+    "Aligning the pixels perfectly...",
+    "Just a moment, magic in progress...",
+    "Almost there, stretching paws..."
+  ];
+
+  let textIndex = 0;
+  const textInterval = setInterval(() => {
+    textIndex = (textIndex + 1) % funnyTexts.length;
+    if (subtext) subtext.textContent = funnyTexts[textIndex];
+  }, 1200); // প্রতি ১.২ সেকেন্ডে লেখা পরিবর্তন হবে
+
+  // পেজ লোড হওয়া শেষ হলে লোডারটি সরিয়ে দেওয়া
+  window.addEventListener('load', () => {
+    clearInterval(textInterval);
+    
+    setTimeout(() => {
+      if (preloader) {
+        preloader.classList.add('hidden');
+        setTimeout(() => preloader.remove(), 600);
+      }
+    }, 1000); // ১ সেকেন্ড পর সরে যাবে
+  });
+
+  // ফলব্যাক (যদি ইন্টারনেট স্লো হয়)
+  setTimeout(() => {
+    if (preloader && !preloader.classList.contains('hidden')) {
+      clearInterval(textInterval);
+      preloader.classList.add('hidden');
+      setTimeout(() => preloader.remove(), 600);
+    }
+  }, 5000); // সর্বোচ্চ ৫ সেকেন্ড
+})();
+
 
 // Web Security Enhancements inspect off system
      

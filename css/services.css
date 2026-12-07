@@ -1,0 +1,153 @@
+/* SERVICES */
+.service-filter{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:46px}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px}
+.service-card{background:#fff;padding:34px 30px;border-radius:var(--radius);box-shadow:var(--shadow-sm);border:1px solid var(--border);transition:var(--transition);cursor:pointer;position:relative;overflow:hidden}
+.service-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.service-card:hover::before{transform:scaleX(1)}
+.service-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-md);border-color:rgba(91,91,240,.3)}
+.service-card.hide{display:none}
+.service-icon{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(99,102,241,.14),rgba(34,211,238,.14));color:var(--primary);font-size:1.5rem;margin-bottom:20px;transition:var(--transition)}
+.service-card:hover .service-icon{background:var(--grad);color:#fff;transform:scale(1.08) rotate(-5deg)}
+.service-card h3{font-size:1.25rem;margin-bottom:10px}
+.service-card p{color:var(--text-muted);font-size:.94rem;margin-bottom:18px}
+.service-more{font-weight:700;font-size:.87rem;color:var(--primary);display:inline-flex;align-items:center;gap:8px;transition:var(--transition)}
+.service-card:hover .service-more{gap:14px}
+.process-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+.process-step{background:var(--light);padding:34px 26px 28px;border-radius:var(--radius);border:1px solid var(--border);transition:var(--transition)}
+.process-step:hover{transform:translateY(-6px);box-shadow:var(--shadow-md);background:#fff}
+.process-num{font-family:var(--font-head);font-size:2.6rem;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;line-height:1;margin-bottom:14px}
+.process-step h3{font-size:1.15rem;margin-bottom:8px}
+.process-step p{color:var(--text-muted);font-size:.92rem;margin:0}
+.tech-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:14px}
+.tech-item{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:24px 14px;text-align:center;transition:var(--transition)}
+.tech-item:hover{transform:translateY(-6px);background:rgba(255,255,255,.09);border-color:rgba(99,102,241,.6)}
+.tech-item i{font-size:2rem;color:var(--secondary);display:block;margin-bottom:10px;transition:var(--transition)}
+.tech-item:hover i{color:var(--accent);transform:scale(1.15)}
+.tech-item span{font-size:.86rem;color:var(--text-light);font-weight:600}
+.service-modal{background:#fff;border-radius:24px;padding:44px 40px;max-width:560px;width:100%;max-height:88vh;overflow-y:auto;position:relative;transform:translateY(24px) scale(.96);transition:transform .45s var(--ease);box-shadow:var(--shadow-lg)}
+.service-modal-overlay.open .service-modal{transform:none}
+.modal-icon{width:66px;height:66px;border-radius:18px;display:grid;place-items:center;background:var(--grad);color:#fff;font-size:1.7rem;margin-bottom:20px}
+.service-modal h2{font-size:1.7rem;margin-bottom:12px}
+.service-modal>p{color:var(--text-muted);line-height:1.8;margin-bottom:22px}
+.service-modal h4{font-size:1rem;margin-bottom:14px}
+.modal-close{background:var(--light)}
+.modal-features{display:flex;flex-direction:column;gap:10px}
+.modal-features li{display:flex;align-items:center;gap:10px;font-size:.93rem}
+.modal-features li::before{content:'\f00c';font-family:'Font Awesome 6 Free';font-weight:900;color:var(--success);font-size:.85rem}
+@media(max-width:520px){.service-modal{padding:32px 22px}}
+
+
+/* ================= NEW: AGILE METHODOLOGY SECTION ================= */
+.agile-section {
+  background: linear-gradient(180deg, #fff, var(--light));
+  position: relative;
+}
+
+.agile-header {
+  max-width: 700px;
+  margin: 0 auto 60px;
+}
+
+.agile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  position: relative;
+}
+
+.agile-card {
+  background: #fff;
+  padding: 36px 30px;
+  border-radius: 24px;
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 30px -10px rgba(0,0,0,0.05);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.agile-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px -10px rgba(0,0,0,0.1);
+  border-color: rgba(91,91,240,0.3);
+}
+
+/* আইকন স্টাইল */
+.agile-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 20px;
+  display: grid;
+  place-items: center;
+  font-size: 1.8rem;
+  margin-bottom: 24px;
+  transition: all 0.4s ease;
+}
+
+.agile-card:hover .agile-icon {
+  transform: scale(1.1) rotate(10deg);
+}
+
+.agile-card h3 {
+  font-size: 1.3rem;
+  margin-bottom: 12px;
+  color: var(--dark);
+}
+
+.agile-card p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* ছবির কন্টেইনার (বড় করে দেখানোর জন্য) */
+.agile-image-wrap {
+  margin-top: 70px;
+  display: flex;             /* ✅ ফ্লেক্সবক্স ব্যবহার করা হলো */
+  flex-direction: column;    /* ✅ ছবি এবং ক্যাপশন নিচে-উপরে থাকবে */
+  align-items: center;       /* ✅ এটি ছবিটিকে একদম মাঝখানে নিয়ে আসবে */
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+}
+
+.agile-img {
+   width: 100%;
+  max-width: 800px; /* ✅ ছবির সর্বোচ্চ সাইজ */
+  height: auto;
+  border-radius: 24px;
+  box-shadow: 0 30px 60px -15px rgba(0,0,0,0.15);
+  border: 1px solid rgba(0,0,0,0.05);
+  transition: transform 0.5s ease;
+  display: block; /* ✅ ছবিকে ব্লক এলিমেন্ট করা হলো */
+  margin: 0 auto;
+}
+
+.agile-img:hover {
+  transform: scale(1.02);
+}
+
+.agile-caption {
+  margin-top: 20px;
+  font-weight: 700;
+  color: var(--primary);
+  font-size: 1.1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(91,91,240,0.08);
+  padding: 10px 24px;
+  border-radius: 50px;
+}
+
+/* রেসপন্সিভ */
+@media (max-width: 768px) {
+  .agile-grid {
+    grid-template-columns: 1fr;
+  }
+  .agile-img {
+    max-width: 100%;
+  }
+}

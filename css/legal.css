@@ -1,0 +1,97 @@
+/* LEGAL / 404 */
+.legal h2{font-size:1.4rem;margin:34px 0 10px}.legal p,.legal li{color:var(--text-muted);margin-bottom:12px}.legal ul{list-style:disc;padding-left:22px}.legal a{color:var(--primary);font-weight:700}
+.nf{min-height:100vh;display:grid;place-items:center;text-align:center;background:var(--dark);color:#fff;padding:24px;position:relative;overflow:hidden}
+.nf::before{content:'';position:absolute;inset:0;background:radial-gradient(50% 60% at 70% 20%,rgba(99,102,241,.5),transparent 60%),radial-gradient(40% 50% at 10% 90%,rgba(34,211,238,.28),transparent 60%)}
+.nf>div{position:relative}.nf h1{font-size:clamp(5rem,16vw,10rem);line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}.nf p{color:#B8C1DA;margin:12px 0 28px}
+/* ================= TERMS & PRIVACY PAGE ================= */
+.page-hero {
+  padding: 170px 0 80px;
+  background: var(--dark);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.page-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(60% 80% at 85% 0%, rgba(99,102,241,.35), transparent 60%);
+}
+.page-hero .container { position: relative; z-index: 1; }
+
+.legal-wrap {
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.legal-block {
+  margin-bottom: 40px;
+  padding-bottom: 30px;
+  border-bottom: 1px solid var(--border);
+}
+
+.legal-block:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.legal-block h2 {
+  font-size: 1.5rem;
+  margin-bottom: 16px;
+  color: var(--dark);
+  font-family: var(--font-head);
+}
+
+.legal-block p {
+  color: var(--text-muted);
+  font-size: 1.02rem;
+  line-height: 1.8;
+  margin-bottom: 16px;
+}
+
+.legal-block ul {
+  list-style-type: disc;
+  padding-left: 24px;
+  margin-bottom: 16px;
+}
+
+.legal-block li {
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 1.7;
+  margin-bottom: 10px;
+}
+
+.legal-block li strong {
+  color: var(--dark);
+}
+
+.legal-contact {
+  background: var(--light);
+  padding: 24px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  margin-top: 20px;
+}
+
+.legal-contact p {
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: var(--dark);
+}
+
+.legal-contact p i {
+  color: var(--primary);
+  width: 24px;
+}
+
+.legal-contact a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.legal-contact a:hover {
+  text-decoration: underline;
+}

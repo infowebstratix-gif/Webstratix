@@ -1,0 +1,267 @@
+/* PRICING */
+.page-hero .billing-toggle{margin-top:34px}
+.billing-toggle{display:inline-flex;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:50px;padding:5px;gap:4px;backdrop-filter:blur(8px)}
+.toggle-btn{padding:11px 26px;border-radius:50px;font-weight:700;font-size:.9rem;color:#B8C1DA;transition:var(--transition)}
+.toggle-btn.active{background:#fff;color:var(--dark);box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:26px;align-items:stretch;perspective:1200px}
+.pricing-card{background:#fff;border-radius:24px;padding:40px 34px;border:1.5px solid var(--border);box-shadow:var(--shadow-sm);transition:var(--transition);position:relative;display:flex;flex-direction:column}
+.pricing-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-md);border-color:rgba(91,91,240,.35)}
+.pricing-card.popular{background:linear-gradient(170deg,#0F1730,#1B1F5E);color:#E5E9FF;border-color:transparent;box-shadow:0 40px 80px -24px rgba(67,56,202,.6);transform:translateY(-12px)}
+.pricing-card.popular:hover{transform:translateY(-18px)}
+.pricing-card.popular h3,.pricing-card.popular .amount{color:#fff}
+.pricing-card.popular .pricing-head p,.pricing-card.popular .period{color:#A5B0D6}
+.pricing-card.popular .pricing-features li{color:#E5E9FF}
+.pricing-card.popular .pricing-price{border-color:rgba(255,255,255,.16)}
+.pricing-card.popular .currency{color:var(--secondary)}
+.popular-badge{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#FCD34D,#F59E0B);color:#2A1B00;font-weight:800;font-size:.78rem;padding:8px 20px;border-radius:50px;box-shadow:0 8px 20px rgba(245,158,11,.45);white-space:nowrap}
+.pricing-head h3{font-size:1.45rem;margin-bottom:6px}
+.pricing-head p{color:var(--text-muted);font-size:.92rem;margin-bottom:24px}
+.pricing-price{display:flex;align-items:baseline;gap:4px;margin-bottom:26px;padding-bottom:26px;border-bottom:1px dashed var(--border)}
+.pricing-price .currency{font-size:1.4rem;font-weight:800;color:var(--primary)}
+.pricing-price .amount{font-family:var(--font-head);font-size:3.4rem;font-weight:800;color:var(--dark);line-height:1;letter-spacing:-.03em}
+.pricing-price .period{font-size:.9rem;color:var(--text-muted);margin-left:6px}
+.pricing-features{display:flex;flex-direction:column;gap:13px;margin-bottom:30px;flex:1}
+.pricing-features li{display:flex;align-items:flex-start;gap:12px;font-size:.93rem}
+.pricing-features li i{color:var(--success);font-size:.8rem;margin-top:6px}
+/* ================= PRICING NOTE HIGHLIGHT (GREEN FLOATING) ================= */
+.pricing-note {
+  margin-top: 50px;
+  display: flex;
+  justify-content: center;
+}
+
+.note-content {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+  
+  /* ✅ গ্রিন থিম */
+  background: rgba(16, 185, 129, 0.08); /* হালকা সবুজ ব্যাকগ্রাউন্ড */
+  border: 1px solid rgba(16, 185, 129, 0.3); /* সবুজ বর্ডার */
+  padding: 16px 28px;
+  border-radius: 50px;
+  color: var(--text-dark);
+  font-size: 0.95rem;
+  font-weight: 500;
+  box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.15);
+  
+  /* ✅ ভাসার (Floating) অ্যানিমেশন */
+  animation: floatGreen 4s ease-in-out infinite; 
+  transition: all 0.3s ease;
+}
+
+/* মাউস হোভার করলে আরও গ্লো করবে */
+.note-content:hover {
+  background: rgba(16, 185, 129, 0.15);
+  border-color: rgba(16, 185, 129, 0.6);
+  box-shadow: 0 15px 35px -5px rgba(16, 185, 129, 0.3);
+  animation-play-state: paused; /* হোভার করলে অ্যানিমেশন থেমে যাবে */
+  transform: scale(1.02);
+}
+
+/* আইকন স্টাইল */
+.note-content i {
+  color: #10B981; /* গ্রিন কালার */
+  font-size: 1.2rem;
+  background: rgba(16, 185, 129, 0.15);
+  padding: 6px;
+  border-radius: 50%;
+}
+
+.note-content span {
+  color: var(--text-dark);
+}
+
+/* লিংক স্টাইল */
+.note-content a {
+  color: #059669; /* ডার্ক গ্রিন */
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  padding-left: 12px;
+  border-left: 2px solid rgba(16, 185, 129, 0.3);
+  transition: gap 0.3s ease, color 0.3s ease;
+}
+
+.note-content a:hover {
+  color: #047857;
+  gap: 10px;
+}
+
+/* ✅ ফ্লোটিং অ্যানিমেশন কীফ্রেম */
+@keyframes floatGreen {
+  0% {
+    transform: translateY(0px);
+    box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.15);
+  }
+  50% {
+    transform: translateY(-10px); /* ১০ পিক্সেল উপরে উঠবে */
+    box-shadow: 0 25px 35px -5px rgba(16, 185, 129, 0.25);
+  }
+  100% {
+    transform: translateY(0px);
+    box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.15);
+  }
+}
+
+/* মোবাইলের জন্য রেসপন্সিভ */
+@media (max-width: 768px) {
+  .note-content {
+    border-radius: 20px;
+    padding: 20px;
+    flex-direction: column;
+    text-align: center;
+    gap: 15px;
+    width: 100%;
+    max-width: 400px;
+  }
+  
+  .note-content a {
+    border-left: none;
+    padding-left: 0;
+    border-top: 1px solid rgba(16, 185, 129, 0.3);
+    padding-top: 12px;
+    width: 100%;
+    justify-content: center;
+  }
+}
+.compare-wrap{overflow-x:auto;border-radius:var(--radius);box-shadow:var(--shadow-sm);border:1px solid var(--border);background:#fff}
+.compare-table{width:100%;border-collapse:collapse;min-width:660px;font-size:.93rem}
+.compare-table thead th{background:var(--dark);color:#fff;padding:20px;text-align:left;font-family:var(--font-head);font-weight:700}
+.compare-table thead th.highlight-col{background:linear-gradient(135deg,#5B5BF0,#4338CA)}
+.compare-table .highlight-col{background:rgba(91,91,240,.06);font-weight:700}
+.compare-table tbody td{padding:15px 20px;border-bottom:1px solid var(--border)}
+.compare-table tbody tr:hover td{background:rgba(91,91,240,.04)}
+.compare-table tbody tr:last-child td{border-bottom:none}
+.compare-table .yes{color:var(--success)}.compare-table .no{color:var(--danger)}
+.faq-wrap{max-width:780px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.faq-item{background:#fff;border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:var(--transition)}
+.faq-item:hover,.faq-item.open{border-color:rgba(91,91,240,.4);box-shadow:var(--shadow-sm)}
+.faq-question{width:100%;text-align:left;padding:22px 26px;font-weight:700;font-size:1.02rem;color:var(--text-dark);display:flex;justify-content:space-between;align-items:center;gap:14px}
+.faq-question i{transition:transform .4s var(--ease);color:var(--primary);font-size:.85rem}
+.faq-item.open .faq-question i{transform:rotate(180deg)}
+.faq-answer{max-height:0;overflow:hidden;transition:max-height .45s var(--ease),padding .35s;padding:0 26px}
+.faq-item.open .faq-answer{padding:0 26px 24px}
+.faq-answer p{color:var(--text-muted);font-size:.95rem;line-height:1.8;margin:0}
+@media(max-width:900px){.pricing-card.popular{transform:none}.pricing-card.popular:hover{transform:translateY(-8px)}}
+@media(max-width:520px){.pricing-card{padding:32px 24px}.pricing-price .amount{font-size:2.8rem}.faq-question{padding:18px}}
+/* ================= NEW SECTION: ONBOARDING STEPS ================= */
+.onboarding-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+  position: relative;
+  margin-top: 40px;
+}
+
+/* মাঝখানে কানেক্টিং লাইন (ডেক্সটপের জন্য) */
+@media (min-width: 992px) {
+  .onboarding-grid::before {
+    content: '';
+    position: absolute;
+    top: 40px;
+    left: 10%;
+    right: 10%;
+    height: 2px;
+    background: dashed 2px rgba(91,91,240,0.3);
+    z-index: 0;
+  }
+}
+
+.onboard-step {
+  background: #fff;
+  padding: 30px 24px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  transition: all 0.4s ease;
+}
+
+.onboard-step:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+  border-color: rgba(91,91,240,0.3);
+}
+
+.step-icon {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 20px;
+  background: rgba(91,91,240,0.08);
+  color: var(--primary);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 1.5rem;
+  border: 2px solid #fff;
+  box-shadow: 0 4px 10px rgba(91,91,240,0.1);
+  transition: all 0.4s ease;
+}
+
+.onboard-step:hover .step-icon {
+  background: var(--primary);
+  color: #fff;
+  transform: scale(1.1);
+}
+
+.onboard-step h3 {
+  font-size: 1.15rem;
+  margin-bottom: 10px;
+}
+
+.onboard-step p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* ================= NEW SECTION: GUARANTEE ================= */
+.guarantee-wrap {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 24px;
+  padding: 40px 50px;
+  backdrop-filter: blur(10px);
+}
+
+.guarantee-badge {
+  width: 100px;
+  height: 100px;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #10B981, #047857);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 2.5rem;
+  color: #fff;
+  box-shadow: 0 10px 30px rgba(16,185,129,0.3);
+  animation: pulseGreen 3s infinite;
+}
+
+@keyframes pulseGreen {
+  0% { box-shadow: 0 0 0 0 rgba(16,185,129,0.4); }
+  70% { box-shadow: 0 0 0 20px rgba(16,185,129,0); }
+  100% { box-shadow: 0 0 0 0 rgba(16,185,129,0); }
+}
+
+@media (max-width: 768px) {
+  .guarantee-wrap {
+    flex-direction: column;
+    text-align: center;
+    padding: 30px 20px;
+    gap: 24px;
+  }
+  .onboarding-grid::before {
+    display: none;
+  }
+}

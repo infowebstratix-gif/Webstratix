@@ -15,3 +15,25 @@ document.getElementById('loginForm').addEventListener('submit', async (e) => {
     msg.textContent = 'Incorrect password.'; msg.className = 'login-msg error';
   }
 });
+/* ============================================
+   SHOW/HIDE PASSWORD LOGIC
+   ============================================ */
+document.addEventListener('DOMContentLoaded', () => {
+  const passwordInput = document.getElementById('loginPassword');
+  const togglePassword = document.getElementById('togglePassword');
+
+  if (togglePassword && passwordInput) {
+    togglePassword.addEventListener('click', function (e) {
+      // টাইপ পরিবর্তন করা (password <-> text)
+      const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+      passwordInput.setAttribute('type', type);
+      
+      // আইকন পরিবর্তন করা (eye <-> eye-slash)
+      this.classList.toggle('fa-eye');
+      this.classList.toggle('fa-eye-slash');
+      
+      // ✅ ফোকাস ধরে রাখা (যাতে আইকনে ক্লিক করলে ইনপুট থেকে ফোকাস না হারায়)
+      passwordInput.focus();
+    });
+  }
+});

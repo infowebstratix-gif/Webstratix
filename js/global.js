@@ -207,6 +207,8 @@
 })();
 
 
+
+
 // Web Security Enhancements inspect off system
      
     // 1. Right Click Block
@@ -241,4 +243,6 @@
         e.preventDefault();
         alert("Copying is disabled on this website.");
     });
+
+
 

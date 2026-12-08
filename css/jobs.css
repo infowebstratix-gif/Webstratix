@@ -1,0 +1,185 @@
+/* ================= JOB PAGE STYLES ================= */
+.job-hero {
+  background: var(--dark);
+  padding-bottom: 90px;
+}
+
+.job-layout {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr;
+  gap: 40px;
+  align-items: start;
+  position: relative;
+  z-index: 2;
+  margin-top: -60px; /* হিরো সেকশনের সাথে ওভারল্যাপ করার জন্য */
+}
+
+/* বাম দিকের কন্টেন্ট */
+.job-content {
+  background: #fff;
+  padding: 40px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.job-header {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 24px;
+  margin-bottom: 30px;
+}
+
+.job-tag {
+  display: inline-block;
+  background: rgba(91,91,240,0.1);
+  color: var(--primary);
+  padding: 6px 16px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  margin-bottom: 16px;
+}
+
+.job-header h2 {
+  font-size: 2.2rem;
+  margin-bottom: 16px;
+  color: var(--dark);
+}
+
+.job-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.job-meta i {
+  color: var(--primary);
+  margin-right: 6px;
+}
+
+.job-description h3 {
+  font-size: 1.3rem;
+  margin: 30px 0 16px;
+  color: var(--dark);
+}
+
+.job-description p {
+  color: var(--text-muted);
+  line-height: 1.8;
+  font-size: 1.05rem;
+}
+
+.job-description ul {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 24px;
+}
+
+.job-description ul li {
+  position: relative;
+  padding-left: 28px;
+  margin-bottom: 12px;
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.job-description ul li::before {
+  content: '\f00c';
+  font-family: 'Font Awesome 6 Free';
+  font-weight: 900;
+  position: absolute;
+  left: 0;
+  top: 4px;
+  color: var(--success);
+  font-size: 0.9rem;
+}
+
+/* ডান দিকের অ্যাপ্লাই কার্ড */
+.job-sidebar {
+  position: sticky;
+  top: 100px;
+}
+
+.apply-card {
+  background: var(--dark);
+  padding: 40px 30px;
+  border-radius: 20px;
+  color: #fff;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(8, 13, 28, 0.2);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.apply-card h3 {
+  color: #fff;
+  font-size: 1.6rem;
+  margin-bottom: 12px;
+}
+
+.apply-card p {
+  color: #B8C1DA;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.apply-btn {
+  width: 100%;
+  justify-content: center;
+  margin-bottom: 24px;
+  font-size: 1.1rem;
+  animation: pulse-btn 2s infinite;
+}
+
+@keyframes pulse-btn {
+  0% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.4); }
+  70% { box-shadow: 0 0 0 15px rgba(251, 191, 36, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0); }
+}
+
+.apply-info {
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 20px;
+  font-size: 0.9rem;
+  color: #B8C1DA;
+}
+
+.apply-info p {
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.apply-info i {
+  color: var(--secondary);
+}
+
+/* রেসপন্সিভ */
+@media (max-width: 992px) {
+  .job-layout {
+    grid-template-columns: 1fr;
+    margin-top: -30px;
+  }
+  .job-sidebar {
+    position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  .job-content {
+    padding: 24px 20px;
+  }
+  .job-header h2 {
+    font-size: 1.6rem;
+  }
+  .job-meta {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
